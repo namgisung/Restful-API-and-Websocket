@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>WebSocket Counter</title>
+
+    <style>
+
+        body {
+            font-family: Arial;
+            text-align: center;
+            margin-top: 100px;
+        }
+
+        h1 {
+            font-size: 100px;
+        }
+
+        button {
+
+            font-size: 30px;
+
+            padding: 15px 30px;
+
+            margin: 10px;
+        }
+
+        #status {
+
+            margin-bottom: 20px;
+
+            color: green;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<h2>Spring WebSocket Demo</h2>
+
+<div id="status">
+    🟢 CONNECTED
+</div>
+
+<h1 id="count">0</h1>
+
+<button onclick="increase()">
+    +1
+</button>
+
+<button onclick="reset()">
+    RESET
+</button>
+
+<script>
+
+    const ws = new WebSocket(
+        `ws://${location.host}/ws`
+    );
+
+    ws.onmessage = (event) => {
+
+        document.getElementById("count").innerText
+            = event.data;
+    };
+
+    function increase() {
+
+        ws.send("increase");
+    }
+
+    function reset() {
+
+        ws.send("reset");
+    }
+
+</script>
+
+</body>
+</html>
